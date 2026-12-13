@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Decimal Addition &amp; Subtraction Workings</title>
+<meta name="claude:search" content="A step-by-step calculator that shows column addition and subtraction of decimals like a handwritten whiteboard lesson. Type an equation such as 86.59 − 27.67 and watch carrying, borrowing, crossed-out digits and the decimal point appear one step at a time.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--pen:#1a73e8;--line:#d9d6cc;--band:#fff4c2;--acc:#1a73e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--card:#222428;--ink:#f1f1f1;--mute:#a0a3aa;--pen:#6aa9ff;--line:#3a3d44;--band:#3d3a1f;--acc:#6aa9ff}}
+:root[data-theme="dark"]{--bg:#17181b;--card:#222428;--ink:#f1f1f1;--mute:#a0a3aa;--pen:#6aa9ff;--line:#3a3d44;--band:#3d3a1f;--acc:#6aa9ff}
+html,body{height:auto;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:1.25rem;margin:0 0 4px}.sub{color:var(--mute);font-size:.9rem;margin:0 0 14px}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips button{padding:5px 10px;font-size:.85rem;border-radius:99px;color:var(--mute)}
+.err{color:#d93025;font-size:.9rem;min-height:1.2em;margin:6px 0 0}
+.board{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 10px 8px;overflow-x:auto;display:flex}
+#g{display:grid;position:relative;font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:2.6rem;row-gap:0}
+#g>div{display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.band{background:color-mix(in srgb,var(--card) 40%,transparent);box-shadow:inset 0 0 0 3px var(--acc);z-index:0!important;grid-row:1/7}
+#w{margin:0 auto;--cw:3.5rem;--pw:1rem}
+#hd{display:grid}
+.h{font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:.74rem;line-height:1.1;text-align:center;text-transform:capitalize;overflow-wrap:anywhere;display:flex;align-items:flex-end;justify-content:center;min-height:2rem;padding:4px 1px;color:var(--ink)}
+.tint{z-index:0!important}
+:root{--t0:#f3f1d3;--t1:#dcebdc;--t2:#f6e1ea;--t3:#fbe9cf;--t4:#dae7f4;--t5:#e1dcf8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--t0:#3a3920;--t1:#25382b;--t2:#3b2630;--t3:#3d3122;--t4:#232f3d;--t5:#2f2a45}}
+:root[data-theme="dark"]{--t0:#3a3920;--t1:#25382b;--t2:#3b2630;--t3:#3d3122;--t4:#232f3d;--t5:#2f2a45}
+.c0{background:var(--t0)}.c1{background:var(--t1)}.c2{background:var(--t2)}.c3{background:var(--t3)}.c4{background:var(--t4)}.c5{background:var(--t5)}
+.over{flex-direction:column-reverse;justify-content:flex-start!important;min-height:2.6em;color:var(--pen);font-size:.62em;line-height:1}
+.over span{display:block;position:relative}
+.dg{height:1.15em}.pen{color:var(--pen)}.pad{color:var(--pen);opacity:.75}
+.x::after{content:"";position:absolute;left:50%;top:50%;width:1.25em;height:2.5px;margin-left:-.62em;background:var(--pen);transform:rotate(-62deg);border-radius:2px}
+.over .x::after{width:1em;margin-left:-.5em;height:2px}
+.ln{grid-column:1/-1;height:0;border-bottom:3px solid var(--ink);margin:2px 0;align-self:center}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.cap{margin:14px 0 8px;padding:12px 14px;border-left:4px solid var(--acc);background:var(--card);border-radius:0 10px 10px 0;min-height:3.2em}
+.cap small{display:block;color:var(--mute);margin-bottom:2px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl select{font:inherit;padding:9px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-left:auto}
+ol{padding-left:0;list-style:none;margin:14px 0 0;counter-reset:s}
+li{counter-increment:s;padding:7px 10px;border-radius:8px;font-size:.9rem;color:var(--mute);cursor:pointer}
+li::before{content:counter(s) ".  ";font-weight:600}
+li.on{background:var(--card);color:var(--ink);outline:1.5px solid var(--acc)}
+li.future{opacity:.45}
+</style>
+</head>
+<body>
+<main>
+<h1>Decimal workings</h1>
+<p class="sub">Type an addition or subtraction and watch it worked out in columns, with every carry and regroup.</p>
+<form id="f"><input id="q" value="86.59 - 27.67" inputmode="decimal" autocomplete="off" aria-label="Equation"><button class="p">Solve</button></form>
+<div class="err" id="err"></div>
+<div class="chips" id="chips"></div>
+<div class="board"><div id="w"><div id="hd"></div><div id="g"></div></div></div>
+<div class="cap" id="cap"></div>
+<div class="ctl">
+<button id="bk" aria-label="Back">◀ Back</button>
+<button id="pl" class="p">▶ Play</button>
+<button id="nx" aria-label="Next">Next ▶</button>
+<button id="fin">Skip to answer</button>
+<select id="sp" aria-label="Speed"><option value="2200">Slow</option><option value="1400" selected>Normal</option><option value="800">Fast</option></select>
+</div>
+<ol id="ls"></ol>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const EX=["86.59 - 27.67","15.65 + 7.29","300.5 - 48.76","9.4 + 12.875","50 - 0.38","99.99 + 0.01"];
+$("chips").innerHTML=EX.map(e=>`<button type="button">${e.replace("-","−")}</button>`).join("");
+let steps=[],cur=0,timer=null,neg=false,op="+";
+const ONES=["ones","tens","hundreds","thousands","ten-thousands","hundred-thousands","millions"];
+const FR=["tenths","hundredths","thousandths","ten-thousandths","hundred-thousandths","millionths"];
+
+function parse(s){
+  const m=s.replace(/[−–—]/g,"-").match(/^\s*(\d*\.?\d*)\s*([+-])\s*(\d*\.?\d*)\s*$/);
+  if(!m||!/\d/.test(m[1])||!/\d/.test(m[3]))return null;
+  const n=t=>{let[i,f=""]=t.split(".");i=i.replace(/^0+(?=\d)/,"")||"0";return{ip:i,fp:f}};
+  const a=n(m[1]),b=n(m[3]);
+  if(Math.max(a.ip.length,b.ip.length)+Math.max(a.fp.length,b.fp.length)>12)return null;
+  return{a,b,op:m[2]};
+}
+const show=n=>n.ip+(n.fp?"."+n.fp:"");
+
+function build(a,b,o){
+  neg=false;op=o;
+  let swapNote="";
+  if(o==="-"){
+    const I=Math.max(a.ip.length,b.ip.length),F=Math.max(a.fp.length,b.fp.length);
+    const v=n=>n.ip.padStart(I,"0")+n.fp.padEnd(F,"0");
+    if(v(a)<v(b)){[a,b]=[b,a];neg=true;swapNote=` The first number is smaller, so we work out the bigger number minus the smaller one and put a minus sign on the answer.`}
+  }
+  const I=Math.max(a.ip.length,b.ip.length),F=Math.max(a.fp.length,b.fp.length);
+  const cols=[{kind:"d",extra:1,top:0,bot:0,over:[],carry:"",ans:""}];
+  for(let k=0;k<I;k++)cols.push({kind:"d",top:+(a.ip.padStart(I,"0")[k]),bot:+(b.ip.padStart(I,"0")[k]),lt:k<I-a.ip.length,lb:k<I-b.ip.length,over:[],carry:"",ans:""});
+  if(F)cols.push({kind:"p",over:[],carry:"",ans:""});
+  for(let k=0;k<F;k++)cols.push({kind:"d",top:+(a.fp.padEnd(F,"0")[k]),bot:+(b.fp.padEnd(F,"0")[k]),pt:k>=a.fp.length,pb:k>=b.fp.length,over:[],carry:"",ans:""});
+  const n=cols.length,pi=cols.findIndex(c=>c.kind==="p");
+  const place=i=>{if(pi>=0&&i>pi)return FR[i-pi-1]||"decimal";const u=pi>=0?pi-1:n-1;return ONES[u-i]||"higher"};
+  const prev=i=>{let j=i-1;if(j>=0&&cols[j].kind==="p")j--;return j};
+  let padShown=false;const out=[];
+  const snap=(msg,hl=[])=>out.push({msg,hl,cols:JSON.parse(JSON.stringify(cols)),padShown});
+  const sym=o==="+"?"+":"−";
+  snap(`Write ${show(a)} ${sym} ${show(b)} in columns, with the decimal points lined up.${swapNote}`);
+  if(cols.some(c=>c.pt||c.pb)){padShown=true;snap("Fill the empty decimal places with zeros so both numbers have the same number of decimal places. The value doesn’t change.")}
+  snap(`Now work from the right, one column at a time. ${o==="+"?"Add":"Subtract"} each column.`);
+  const cv=cols.map(c=>c.top);
+  for(let i=n-1;i>=0;i--){
+    const c=cols[i];
+    if(c.kind==="p"){c.ans=".";snap("Bring the decimal point straight down into the answer.",[i]);continue}
+    if(c.extra){
+      if(o==="+"&&c.carry){c.ans=c.carry;snap(`Nothing left to add here, so bring down the carried ${c.carry}.`,[i])}
+      continue;
+    }
+    if(o==="+"){
+      const cin=+c.carry||0,s=c.top+c.bot+cin;
+      const eq=cin?`${c.top} + ${c.bot} + ${cin} (carried) = ${s}`:`${c.top} + ${c.bot} = ${s}`;
+      c.ans=String(s%10);
+      snap(`${ONES.includes(place(i))||FR.includes(place(i))?place(i)[0].toUpperCase()+place(i).slice(1):"This"} column: ${eq}. Write ${s%10}${s>9?" in the answer":""}.`,[i]);
+      if(s>9){const j=prev(i);cols[j].carry="1";snap(`${s} is more than 9, so carry the 1 to the ${place(j)} column.`,[i,j])}
+    }else{
+      let t=cv[i];const b=c.bot;
+      if(t<b){
+        let j=prev(i);const mid=[];
+        while(cv[j]===0){mid.push(j);j=prev(j)}
+        const P=place,sg=x=>x.replace(/s$/,""),nx=prev(i);
+        const none=mid.map(k=>P(k)),list=none.length>1?none.slice(0,-1).join(", ")+" or "+none[none.length-1]:none[0];
+        let msg=`Since ${t} ${P(i)} is smaller than ${b} ${b===1?sg(P(i)):P(i)}, we need to regroup 1 ${sg(P(nx))}.`;
+        msg+=mid.length?` However, there are no ${list}, so take 1 ${sg(P(j))} from ${cv[j]} ${cv[j]===1?sg(P(j)):P(j)}…`:` Take 1 ${sg(P(j))} from ${cv[j]} ${cv[j]===1?sg(P(j)):P(j)}…`;
+        cols[j].over.push(String(cv[j]-1));cv[j]-=1;
+        snap(msg,[i,j]);
+        let from=j;
+        for(const k of [...mid].reverse().concat(i)){
+          const last=k===i;
+          cols[k].over.push(String(last?t+10:10));cv[k]=last?t+10:10;
+          snap(`…and regroup 1 ${sg(P(from))} into 10 ${P(k)}.${last&&t>0?` ${t} + 10 = ${t+10}.`:""}`,[from,k]);
+          if(!last){
+            cols[k].over.push("9");cv[k]=9;
+            snap(`${k===mid[0]?"Now, we can take":"Then, take"} 1 ${sg(P(k))} from the 10 ${P(k)}…`,[k]);
+            from=k;
+          }
+        }
+        t=cv[i];
+      }
+      const r=t-b;
+      const lead=r===0&&i<(pi>=0?pi-1:n-1)&&cv.slice(0,i).every((v,k)=>cols[k].kind==="p"||(v===0&&(cols[k].bot||0)===0));
+      if(lead)continue;
+      c.ans=String(r);
+      snap(`${place(i)[0].toUpperCase()+place(i).slice(1)} column: ${t} − ${b} = ${r}. Write ${r}.`,[i]);
+    }
+  }
+  const res=cols.map(c=>c.ans).join("");
+  snap(`Answer: ${neg?"−":""}${res}`,[]);
+  return out;
+}
+
+function render(){
+  const s=steps[cur],p=cur?steps[cur-1].cols:null,cols=s.cols,n=cols.length;
+  const g=$("g");
+  const pi=cols.findIndex(c=>c.kind==="p"),u=pi>=0?pi-1:n-1,fr=pi>=0;
+  const nm=i=>fr&&i>pi?FR[i-pi-1]:ONES[u-i];
+  const cc=i=>fr&&i>pi?[3,4,5,2,1,0][(i-pi-1)%6]:[2,1,0,4,3,5][(u-i)%6];
+  const tpl="2rem "+cols.map(c=>c.kind==="p"?"var(--pw)":"var(--cw)").join(" ");
+  g.style.gridTemplateColumns=tpl;$("hd").style.gridTemplateColumns=tpl;
+  $("hd").innerHTML="<div></div>"+cols.map((c,i)=>c.kind==="p"?"<div></div>":`<div class="h c${cc(i)}">${nm(i)||""}</div>`).join("");
+  let h="";
+  cols.forEach((c,i)=>{if(c.kind!=="p")h+=`<div class="tint c${cc(i)}" style="grid-column:${i+2};grid-row:1/7"></div>`});
+  s.hl.forEach(i=>h+=`<div class="band" style="grid-column:${i+2}"></div>`);
+  const pop=(i,f)=>p&&JSON.stringify(p[i][f])!==JSON.stringify(cols[i][f])?" pop":"";
+  cols.forEach((c,i)=>{
+    const col=i+2;
+    if(c.kind==="p"){
+      h+=`<div style="grid-area:2/${col}">.</div><div style="grid-area:3/${col}">.</div><div class="pen${pop(i,"ans")}" style="grid-area:5/${col}">${c.ans}</div>`;return}
+    const ov=c.over.map((v,k)=>`<span class="${k<c.over.length-1?"x":""}${p&&k===c.over.length-1&&!(p[i].over.length>k)?" pop":""}">${v}</span>`).join("")+(c.carry?`<span class="${pop(i,"carry")}">${c.carry}</span>`:"");
+    h+=`<div class="over" style="grid-area:1/${col}">${ov}</div>`;
+    const tv=c.extra||c.lt?"":(c.pt&&!s.padShown?"":c.top),bv=c.extra||c.lb?"":(c.pb&&!s.padShown?"":c.bot);
+    h+=`<div class="dg ${c.over.length?"x":""} ${c.pt?"pad":""}" style="grid-area:2/${col}">${tv}</div>`;
+    h+=`<div class="dg ${c.pb?"pad":""}" style="grid-area:3/${col}">${bv}</div>`;
+    h+=`<div class="dg pen${pop(i,"ans")}" style="grid-area:5/${col}">${c.ans}</div>`;
+  });
+  h+=`<div style="grid-area:3/1;font-size:.8em">${op==="+"?"+":"−"}</div><div class="ln" style="grid-row:4"></div><div class="ln" style="grid-row:6"></div>`;
+  g.innerHTML=h;
+  $("cap").innerHTML=`<small>Step ${cur+1} of ${steps.length}</small>${s.msg}`;
+  $("bk").disabled=cur===0;$("nx").disabled=cur===steps.length-1;
+  $("ls").innerHTML=steps.map((x,k)=>`<li data-k="${k}" class="${k===cur?"on":k>cur?"future":""}">${x.msg}</li>`).join("");
+  if(cur===steps.length-1)stop();
+}
+function stop(){clearInterval(timer);timer=null;$("pl").textContent=cur===steps.length-1?"↻ Replay":"▶ Play"}
+function play(){
+  if(cur===steps.length-1){cur=0;render()}
+  $("pl").textContent="⏸ Pause";
+  timer=setInterval(()=>{if(cur<steps.length-1){cur++;render()}else stop()},+$("sp").value);
+}
+function go(k){stop();cur=Math.max(0,Math.min(steps.length-1,k));render()}
+function solve(txt){
+  stop();const r=parse(txt);
+  if(!r){$("err").textContent="Try something like 86.59 − 27.67 or 15.65 + 7.29 (two non-negative numbers, up to 12 digits).";return}
+  $("err").textContent="";steps=build(r.a,r.b,r.op);cur=0;render();
+}
+$("f").onsubmit=e=>{e.preventDefault();solve($("q").value)};
+$("chips").onclick=e=>{if(e.target.tagName==="BUTTON"){$("q").value=e.target.textContent;solve(e.target.textContent)}};
+$("bk").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);$("fin").onclick=()=>go(steps.length-1);
+$("pl").onclick=()=>timer?stop():play();
+$("ls").onclick=e=>{const l=e.target.closest("li");if(l)go(+l.dataset.k)};
+document.onkeydown=e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)};
+solve($("q").value);
+</script>
+</body>
+</html>
